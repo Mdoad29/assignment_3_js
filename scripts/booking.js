@@ -9,16 +9,15 @@ let dayCounter = 0;
 let currentRate = fullDayRate;
 let dayButton = document.querySelectorAll(".day-selector li");
 let clearButton = document.getElementById("clear-button");
-let calculatedCostElement = document.getElementById("calculated-cost")
+let calculatedCostElement = document.getElementById("calculated-cost");
 let halfDayButton = document.getElementById("half");
 let fullDayButton = document.getElementById("full");
 
 /********* colour change days of week *********/
 // when the day buttons are clicked, we will apply the "clicked" class to that element, and update any other relevant variables. Then, we can recalculate the total cost.
 // added challenge: don't update the dayCounter if the same day is clicked more than once. hint: .classList.contains() might be helpful here!
-for (let i = 0; i < dayButton.length; i++) {
-  dayButton[i].addEventListener("click", function(event) {
-    if (event.target.className.indexOf("clicked") !== -1){
+function dayClickHandler(event) {
+  if (event.target.className.indexOf("clicked") !== -1) {
       event.target.className = event.target.className.replace(" clicked", "");
     dayCounter--;
   }
@@ -27,7 +26,10 @@ for (let i = 0; i < dayButton.length; i++) {
       dayCounter++;
     }
     updateCost();
-});
+}
+
+for (let i = 0; i < dayButton.length ; i++) {
+  dayButton[i].addEventListener("click", dayClickHandler);
 }
 
 
@@ -41,7 +43,7 @@ clearButton.addEventListener("click", function(){
   dayCounter = 0;
   calculatedCostElement.innerHTML = 0;
 }
-)
+);
 
 /********* change rate *********/
 // when the half-day button is clicked, set the daily rate to $20, add the "clicked" class to the "half" element, remove it from the "full" element, and recalculate the total cost.
@@ -61,7 +63,8 @@ fullDayButton.addEventListener("click", function(){
    
   fullDayButton.className = "small-button blue-hover clicked";
   halfDayButton.className = "small-button blue-hover";
-})
+  updateCost();
+});
 
 
 
